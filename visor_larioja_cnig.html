@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visor CNIG – La Rioja</title>
+  <link rel="stylesheet" href="https://componentes.idee.es/api-idee/assets/css/api-idee.min.css" />
+  <style>
+    html, body { margin:0; padding:0; width:100%; height:100%; }
+    #map { width:100%; height:100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://componentes.idee.es/api-idee/api-idee.min.js"></script>
+  <script>
+    // Centro aproximado de La Rioja
+    const map = M.map({
+      container: 'map',
+      center: [-2.45, 42.33],
+      zoom: 9
+    });
+
+    // Capa base PNOA
+    const pnoa = new M.layer.WMS({
+      url: 'https://www.ign.es/wms/pnoa-historico',
+      name: 'PNOA',
+      legend: 'Ortofoto PNOA',
+      transparent: false
+    });
+
+    map.addLayers([pnoa]);
+
+    // Controles básicos
+    map.addControls([
+      new M.control.Zoom(),
+      new M.control.Scale(),
+      new M.control.LayerSwitcher()
+    ]);
+  </script>
+</body>
+</html>
